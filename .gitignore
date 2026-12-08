@@ -9,3 +9,5 @@ status.sqlite
 **/formal/gen_*.sby
 obj_dir/
 obj_*/
+/async_fifo/formal/
+/async_fifo/formal/
