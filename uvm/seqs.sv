@@ -10,10 +10,10 @@ class wr_seq extends uvm_sequence #(wr_item);
     task body();
         repeat (n) begin
             req = wr_item::type_id::create("req");
-            start_item(req);
-            if (!req.randomize()) `uvm_fatal("RAND", "wr_item randomize failed")
+            start_item(req); //request sequencer access to send item to driver
+            if (!req.randomize()) `uvm_fatal("RAND", "wr_item randomize failed") 
             if (req.gap > max_gap) req.gap = max_gap;
-            finish_item(req);
+            finish_item(req); //complete handoff of item to driver 
         end
     endtask
 endclass
