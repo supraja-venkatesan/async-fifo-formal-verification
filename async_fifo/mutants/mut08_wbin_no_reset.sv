@@ -32,7 +32,7 @@ module async_fifo #(
 
     always_ff @(posedge wclk or negedge wrst_n) begin
         if (!wrst_n) begin
-            wgray <= '0;
+            wgray <= '0; //missing wbin reset, caught in 4 state simulation only
         end else begin
             wbin  <= wbin_next;
             wgray <= wgray_next;

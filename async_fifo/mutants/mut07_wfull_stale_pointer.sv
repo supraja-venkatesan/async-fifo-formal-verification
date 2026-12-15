@@ -89,7 +89,7 @@ module async_fifo #(
 
     // ---------------- flags: compare, then register ----------------
     // full: next write gray equals synced read gray with the top two bits inverted
-    assign wfull_val  = (wgray == {~rgray_sync2[AW:AW-1], rgray_sync2[AW-2:0]});
+    assign wfull_val  = (wgray == {~rgray_sync2[AW:AW-1], rgray_sync2[AW-2:0]}); //gotta compare next not current
     // empty: next read gray equals synced write gray
     assign rempty_val = (rgray_next == wgray_sync2);
 

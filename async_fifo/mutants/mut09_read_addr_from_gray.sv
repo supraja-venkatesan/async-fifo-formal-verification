@@ -63,7 +63,7 @@ module async_fifo #(
         if (!rrst_n)
             rdata <= '0;
         else if (rinc & ~rempty)
-            rdata <= mem[rgray[AW-1:0]];
+            rdata <= mem[rgray[AW-1:0]]; //gets caught by pop check in tb
     end
 
     // ---------------- 2-flop synchronizers ----------------
