@@ -97,7 +97,7 @@ module async_fifo #(
     end
 
     always_ff @(posedge rclk or negedge rrst_n) begin
-        if (!rrst_n) rempty <= 1'b0;         // empty after reset
+        if (!rrst_n) rempty <= 1'b0;         // error injected: should be 1'b1
         else         rempty <= rempty_val;
     end
 endmodule

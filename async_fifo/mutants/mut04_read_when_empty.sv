@@ -44,7 +44,7 @@ module async_fifo #(
     end
 
     // ---------------- read side (rclk) ----------------
-    assign rbin_next  = rbin + rinc;
+    assign rbin_next  = rbin + rinc; //not checking for empty 
     assign rgray_next = (rbin_next >> 1) ^ rbin_next;
 
     always_ff @(posedge rclk or negedge rrst_n) begin

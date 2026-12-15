@@ -39,7 +39,7 @@ module async_fifo #(
     end
 
     always_ff @(posedge wclk) begin
-        if (winc)
+        if (winc) //error not checking for wfull, so write when full is possible
             mem[wbin[AW-1:0]] <= wdata;
     end
 
